@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f0f8ff;
+  --foreground: #0d0d0d;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+.glass-panel-dark {
+  background: rgba(13, 13, 13, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Drifting/Floating Keyframes for stickers */
+@keyframes float-gentle-1 {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+@keyframes float-gentle-2 {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes float-gentle-3 {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-10px) rotate(-14deg); }
+}
+
+@keyframes float-gentle-4 {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-6px) rotate(0deg); }
+}
+
+@keyframes float-gentle-5 {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-9px) rotate(-6deg); }
+}
+
+@keyframes float-gentle-6 {
+  0%, 100% { transform: translateY(0) rotate(15deg); }
+  50% { transform: translateY(-11px) rotate(12deg); }
+}
+
+.sticker-drift-1 { animation: float-gentle-1 8s ease-in-out infinite; }
+.sticker-drift-2 { animation: float-gentle-2 9s ease-in-out infinite; }
+.sticker-drift-3 { animation: float-gentle-3 10s ease-in-out infinite; }
+.sticker-drift-4 { animation: float-gentle-4 7s ease-in-out infinite; }
+.sticker-drift-5 { animation: float-gentle-5 8.5s ease-in-out infinite; }
+.sticker-drift-6 { animation: float-gentle-6 9.5s ease-in-out infinite; }
+
+/* Halo Glow Background plate */
+.halo-plate {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  right: 10%;
+  bottom: 10%;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hover effects for stickers */
+.sticker-interactive {
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: grab;
+}
+
+.sticker-interactive:active {
+  cursor: grabbing;
+}
+
+.sticker-container:hover .sticker-interactive {
+  transform: scale(1.18) translateY(-10px) rotate(0deg) !important;
+  animation-play-state: paused !important;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.25));
+}
+
+.sticker-container:hover .halo-plate {
+  opacity: 0.85;
+  transform: scale(1.4);
+}
+
+/* Specific glows */
+.glow-visa { background: radial-gradient(circle, rgba(255, 191, 0, 0.8) 0%, rgba(255, 128, 0, 0) 70%); }
+.glow-pink { background: radial-gradient(circle, rgba(236, 72, 153, 0.85) 0%, rgba(236, 72, 153, 0) 70%); }
+.glow-blue { background: radial-gradient(circle, rgba(14, 165, 233, 0.85) 0%, rgba(14, 165, 233, 0) 70%); }
+.glow-green { background: radial-gradient(circle, rgba(34, 197, 94, 0.85) 0%, rgba(34, 197, 94, 0) 70%); }
+.glow-orange { background: radial-gradient(circle, rgba(249, 115, 22, 0.85) 0%, rgba(249, 115, 22, 0) 70%); }
+.glow-yellow { background: radial-gradient(circle, rgba(234, 179, 8, 0.85) 0%, rgba(234, 179, 8, 0) 70%); }
+
+/* Subtle floating items background */
+.bg-drift-slow {
+  animation: float 20s ease-in-out infinite;
+}
+
+/* Premium Button Styling */
+.btn-thrift {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.btn-thrift::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.btn-thrift:hover::before {
+  left: 100%;
+}
+
+.btn-thrift:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-thrift:active {
+  transform: scale(0.98) translateY(0);
+}

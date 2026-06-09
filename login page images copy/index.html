@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bounty Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="login-shell" aria-label="Bounty login page">
+      <div class="sky-bg" aria-hidden="true"></div>
+      <div class="soft-vignette" aria-hidden="true"></div>
+
+      <div class="brand-logo-container" aria-label="Bounty logo">
+        <img
+          class="brand-logo"
+          src="extracted_stickers/logo_transparent.png"
+          alt="Bounty logo"
+        />
+      </div>
+      <div class="brand-name-container" aria-label="Bounty brand name">
+        <img
+          class="brand-name-img"
+          src="extracted_stickers/bounty_logo_transparent.png"
+          alt="Bounty"
+        />
+      </div>
+
+      <img
+        class="sticker sticker-card"
+        src="extracted_stickers/hello_kitty_sticker.png"
+        alt="Hello Kitty Visa Card"
+        aria-hidden="true"
+        data-range="20"
+      />
+      <img
+        class="sticker sticker-tag"
+        src="extracted_stickers/money_bow_sticker.png"
+        alt="Money Bow"
+        aria-hidden="true"
+        data-range="17"
+      />
+      <img
+        class="sticker sticker-hat"
+        src="extracted_stickers/sticker_049e5c7f-b225-470e-b2d7-a405626d69b6_0.png"
+        alt=""
+        aria-hidden="true"
+        data-range="15"
+      />
+      <img
+        class="sticker sticker-can"
+        src="extracted_stickers/sticker_300aaf09-6c24-4b22-91e3-3e9b02776c4b_0.png"
+        alt=""
+        aria-hidden="true"
+        data-range="18"
+      />
+      <img
+        class="sticker sticker-speaker"
+        src="extracted_stickers/sticker_d7eef179-e040-40db-8a32-c09c4b2a9c9a_0.png"
+        alt="Vintage Speaker"
+        aria-hidden="true"
+        data-range="16"
+      />
+
+      <section class="login-panel" aria-label="Bounty login">
+        <p class="panel-kicker">Sign up to the Bounty</p>
+
+        <form class="login-form" action="#" method="post">
+          <label class="field">
+            <span class="sr-only">Email</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span class="sr-only">Password</span>
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Password"
+              required
+            />
+          </label>
+
+          <button class="open-signup" type="button">Ready to Thrift</button>
+        </form>
+      </section>
+
+      <section
+        class="signup-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="signup-title"
+        hidden
+      >
+        <div class="signup-card">
+          <header class="signup-head">
+            <div class="signup-brand">
+              <img
+                class="modal-brand-logo"
+                src="extracted_stickers/logo_transparent.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                class="modal-brand-name"
+                src="extracted_stickers/bounty_logo_transparent.png"
+                alt="Bounty"
+              />
+            </div>
+            <button class="modal-close" type="button" aria-label="Close signup">x</button>
+          </header>
+
+          <h1 id="signup-title">Sign Up To Thrift</h1>
+          <p class="signup-copy">Join the premium vintage thrift marketplace.</p>
+
+          <form class="signup-form" action="#" method="post">
+            <label class="modal-field">
+              <span>Email Address</span>
+              <input
+                type="email"
+                name="signup-email"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+              />
+            </label>
+
+            <label class="modal-field">
+              <span>Password</span>
+              <input
+                type="password"
+                name="signup-password"
+                autocomplete="new-password"
+                placeholder="Password"
+                required
+              />
+            </label>
+
+            <button class="signup-submit" type="submit">Sign Up &amp; Start Thrifting</button>
+
+            <div class="divider" aria-hidden="true">
+              <span>Or continue with</span>
+            </div>
+
+            <button class="social-login" type="button">
+              <svg class="social-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="margin-right: 8px;">
+                <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.137 4.114-3.23 0-5.85-2.619-5.85-5.85s2.62-5.85 5.85-5.85c1.47 0 2.81.55 3.84 1.45l3.05-3.05C18.96 3.33 15.83 2.1 12.24 2.1c-5.91 0-10.7 4.79-10.7 10.7s4.79 10.7 10.7 10.7c6.12 0 11.05-4.8 11.05-11.05 0-.6-.05-1.19-.15-1.765H12.24z"/>
+              </svg>
+              Google
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
